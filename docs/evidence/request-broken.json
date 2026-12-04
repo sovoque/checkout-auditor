@@ -1,0 +1,19 @@
+{
+  "input_to_request": {
+    "passed": false,
+    "issues": [
+      {
+        "field": "CUSTOM-01.options.engraving",
+        "expected": "DEMO",
+        "actual": "DEFAULT"
+      }
+    ],
+    "evidence": "87eb5f92ae6223a489781bffd72c3d097763f75fa84f54fc02d0d2f8b01f27f5"
+  },
+  "request_to_order": {
+    "passed": true,
+    "issues": [],
+    "evidence": "d5435d41c41f4cc58347a9394a0427dfe0d22b6f222f57c7c34866605ca0e592"
+  },
+  "passed": false
+}

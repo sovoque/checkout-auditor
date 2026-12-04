@@ -1,11 +1,19 @@
 {
-  "passed": false,
-  "issues": [
-    {
-      "field": "CUSTOM-01.options.engraving",
-      "expected": "DEMO",
-      "actual": null
-    }
-  ],
-  "evidence": "d87c5f141e2c60f0e81de64313fe1a8a7c7014967d124960298e4086c4af6c66"
+  "input_to_request": {
+    "passed": true,
+    "issues": [],
+    "evidence": "b73ecb52d8df9375f31b3d9b3547ac2fbff9a5e4212984216be206812cbc2a4a"
+  },
+  "request_to_order": {
+    "passed": false,
+    "issues": [
+      {
+        "field": "CUSTOM-01.options.engraving",
+        "expected": "DEMO",
+        "actual": null
+      }
+    ],
+    "evidence": "d87c5f141e2c60f0e81de64313fe1a8a7c7014967d124960298e4086c4af6c66"
+  },
+  "passed": false
 }

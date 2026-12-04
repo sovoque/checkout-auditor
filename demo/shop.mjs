@@ -17,12 +17,12 @@ document.querySelector('#status').textContent='Order stored';
 });
 </script></html>`;
 
-export async function startShop({dropOption = false} = {}) {
+export async function startShop({dropOption = false, dropRequestOption = false} = {}) {
   const orders = new Map();
   const server = createServer(async (req,res)=>{
     const json = (code,data)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(data));};
     try {
-      if(req.method==='GET' && req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html);}
+      if(req.method==='GET' && req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(dropRequestOption ? html.replace("JSON.stringify({engraving:document.querySelector('#engraving').value})", "JSON.stringify({engraving:'DEFAULT'})") : html);}
       if(req.method==='POST' && req.url==='/order'){
         let body='';
         for await(const chunk of req){body+=chunk;if(body.length>4096)return json(413,{error:'too large'});}

@@ -7,5 +7,9 @@ test('matching order passes',()=>assert.equal(audit(load('cart'),load('order-ok'
 test('lost customization fails',()=>assert.deepEqual(audit(load('cart'),load('order-broken')).issues,[{field:'CUSTOM-01.options.engraving',expected:'DEMO',actual:null}]));
 test('wrong total fails',()=>{const a=load('order-ok');a.totalMinor=0;assert.equal(audit(load('cart'),a).passed,false)});
 test('unexpected SKU fails',()=>{const a=load('order-ok');a.items.EXTRA={quantity:1};assert.equal(audit(load('cart'),a).passed,false)});
-test('missing item fails',()=>{const a=load('order-ok');a.items={};assert.equal(audit(load('cart'),a).passed,false)});
+test('missing item fails',()=>{const a=load('order-ok');a.items={OTHER:{quantity:1}};assert.equal(audit(load('cart'),a).passed,false)});
 test('evidence is reproducible',()=>assert.equal(audit(load('cart'),load('order-ok')).evidence,audit(load('cart'),load('order-ok')).evidence));
+test('invalid input fails closed',()=>assert.throws(()=>audit(load('cart'),{items:{}}),TypeError));
+test('extra option fails',()=>{const a=load('order-ok');a.items['CUSTOM-01'].options.extra=true;assert.equal(audit(load('cart'),a).passed,false)});
+test('currency mismatch fails',()=>{const a=load('order-ok');a.currency='USD';assert.equal(audit(load('cart'),a).passed,false)});
+test('key order does not affect evidence',()=>{const a=load('order-ok');const b={items:a.items,totalMinor:a.totalMinor,currency:a.currency};assert.equal(audit(a,a).evidence,audit(b,a).evidence)});

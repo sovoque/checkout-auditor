@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "issues": [
+    {
+      "field": "CUSTOM-01.options.engraving",
+      "expected": "DEMO",
+      "actual": null
+    }
+  ],
+  "evidence": "d87c5f141e2c60f0e81de64313fe1a8a7c7014967d124960298e4086c4af6c66"
+}

@@ -1,1 +1,1 @@
-{"name":"checkout-auditor","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","demo":"node audit.mjs"},"engines":{"node":">=22"}}
+{"name":"checkout-auditor","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","demo":"node audit.mjs fixtures/cart.json fixtures/order-broken.json","browser":"node demo/browser.mjs"},"engines":{"node":">=22"},"dependencies":{"puppeteer-core":"24.42.0"}}

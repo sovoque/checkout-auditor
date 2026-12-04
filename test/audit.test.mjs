@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {audit} from '../audit.mjs';
+import {readFileSync} from 'node:fs';
+const load = name => JSON.parse(readFileSync(new URL('../fixtures/'+name+'.json',import.meta.url)));
+test('matching order passes',()=>assert.equal(audit(load('cart'),load('order-ok')).passed,true));
+test('lost customization fails',()=>assert.deepEqual(audit(load('cart'),load('order-broken')).issues,[{field:'CUSTOM-01.options.engraving',expected:'DEMO',actual:null}]));
+test('wrong total fails',()=>{const a=load('order-ok');a.totalMinor=0;assert.equal(audit(load('cart'),a).passed,false)});
+test('unexpected SKU fails',()=>{const a=load('order-ok');a.items.EXTRA={quantity:1};assert.equal(audit(load('cart'),a).passed,false)});
+test('missing item fails',()=>{const a=load('order-ok');a.items={};assert.equal(audit(load('cart'),a).passed,false)});
+test('evidence is reproducible',()=>assert.equal(audit(load('cart'),load('order-ok')).evidence,audit(load('cart'),load('order-ok')).evidence));
